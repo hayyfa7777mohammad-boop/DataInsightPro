@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Dataset - Data Profiler{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <h2 class="card-title text-center mb-4">
+                        <i class="bi bi-cloud-upload text-primary"></i> Upload Dataset
+                    </h2>
+                    
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <label for="file" class="form-label fw-bold">Select Dataset File</label>
+                            <input type="file" class="form-control form-control-lg" id="file" name="file" 
+                                   accept=".csv,.xlsx,.xls" required>
+                            <div class="form-text">
+                                <i class="bi bi-info-circle"></i> Supported formats: CSV, Excel (.xlsx, .xls)
+                                <br>Maximum file size: 50 MB
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <i class="bi bi-lightbulb"></i> <strong>What happens next?</strong>
+                            <ul class="mb-0 mt-2">
+                                <li>Your file will be securely uploaded</li>
+                                <li>A comprehensive profile report will be generated</li>
+                                <li>You can explore interactive visualizations and statistics</li>
+                            </ul>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-upload"></i> Upload and Profile
+                            </button>
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Back to Dashboard
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

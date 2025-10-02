@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row min-vh-100 align-items-center">
+        <div class="col-lg-6 mx-auto text-center">
+            <i class="bi bi-bar-chart-fill text-primary" style="font-size: 5rem;"></i>
+            <h1 class="display-4 fw-bold mt-4">Welcome to Data Profiler</h1>
+            <p class="lead text-muted mt-3">
+                Upload your datasets and get comprehensive data profiling reports instantly.
+                Analyze data quality, distributions, correlations, and more with interactive visualizations.
+            </p>
+            <div class="mt-5">
+                <a href="{{ url_for('replit_auth.login') }}" class="btn btn-primary btn-lg px-5">
+                    <i class="bi bi-box-arrow-in-right"></i> Sign In to Get Started
+                </a>
+            </div>
+            <div class="mt-5">
+                <div class="row text-start">
+                    <div class="col-md-4 mb-3">
+                        <i class="bi bi-upload text-primary fs-3"></i>
+                        <h5 class="mt-2">Upload Datasets</h5>
+                        <p class="text-muted small">Support for CSV and Excel files</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <i class="bi bi-graph-up-arrow text-primary fs-3"></i>
+                        <h5 class="mt-2">Auto Profiling</h5>
+                        <p class="text-muted small">Comprehensive data analysis</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <i class="bi bi-file-earmark-bar-graph text-primary fs-3"></i>
+                        <h5 class="mt-2">Interactive Reports</h5>
+                        <p class="text-muted small">Explore your data insights</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

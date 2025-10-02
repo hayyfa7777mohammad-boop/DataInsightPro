@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Data Profiler{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-speedometer2"></i> My Datasets</h2>
+        <a href="{{ url_for('upload') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Upload New Dataset
+        </a>
+    </div>
+
+    {% if datasets %}
+    <div class="row">
+        {% for dataset in datasets %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-file-earmark-spreadsheet text-primary"></i>
+                        {{ dataset.original_filename }}
+                    </h5>
+                    <p class="card-text text-muted small">
+                        <i class="bi bi-calendar3"></i> {{ dataset.uploaded_at.strftime('%Y-%m-%d %H:%M') }}<br>
+                        <i class="bi bi-hdd"></i> {{ (dataset.file_size / 1024) | round(2) }} KB
+                    </p>
+                    {% if dataset.profile_generated %}
+                    <span class="badge bg-success mb-3">
+                        <i class="bi bi-check-circle"></i> Profile Generated
+                    </span>
+                    {% else %}
+                    <span class="badge bg-warning text-dark mb-3">
+                        <i class="bi bi-clock"></i> Not Profiled
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="card-footer bg-white">
+                    <div class="btn-group w-100" role="group">
+                        {% if dataset.profile_generated %}
+                        <a href="{{ url_for('view_profile', dataset_id=dataset.id) }}" class="btn btn-primary btn-sm">
+                            <i class="bi bi-eye"></i> View
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('profile_dataset', dataset_id=dataset.id) }}" class="btn btn-warning btn-sm">
+                            <i class="bi bi-graph-up"></i> Generate
+                        </a>
+                        {% endif %}
+                        <form method="POST" action="{{ url_for('delete_dataset', dataset_id=dataset.id) }}" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this dataset?');">
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
+        <h4 class="text-muted mt-3">No datasets yet</h4>
+        <p class="text-muted">Upload your first dataset to get started</p>
+        <a href="{{ url_for('upload') }}" class="btn btn-primary mt-3">
+            <i class="bi bi-cloud-upload"></i> Upload Dataset
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

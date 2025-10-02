@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ dataset.original_filename }} - Data Profiler{% endblock %}
+
+{% block content %}
+<style>
+    .report-container {
+        position: fixed;
+        top: 56px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 0;
+        margin: 0;
+    }
+    .report-header {
+        background: white;
+        padding: 15px 0;
+        border-bottom: 1px solid #dee2e6;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .report-iframe {
+        width: 100%;
+        height: calc(100vh - 120px);
+        border: none;
+    }
+    body {
+        overflow: hidden;
+    }
+</style>
+
+<div class="report-container">
+    <div class="report-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-0">
+                        <i class="bi bi-file-earmark-bar-graph text-primary"></i>
+                        {{ dataset.original_filename }}
+                    </h5>
+                    <small class="text-muted">Data Profile Report</small>
+                </div>
+                <div>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <iframe 
+        src="{{ url_for('profile_report', dataset_id=dataset.id) }}" 
+        class="report-iframe"
+        title="Data Profile Report">
+    </iframe>
+</div>
+{% endblock %}
